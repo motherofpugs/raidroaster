@@ -20,6 +20,7 @@ class Requirements:
     min_item_level:int
 
     def needed(self,role:Role)->int:
+            """Hány embert kell a raidre az adott rolera"""
             return {Role.TANK:self.tanks,Role.HEALER:self.healers, Role.DPS: self.dps}[role]
 
 @dataclass(frozen=True)
@@ -44,10 +45,12 @@ class RosterResult:
 
      @property
      def can_start(self)->bool:
+          """Akkor indítható a raid, ha minden roleból van elég"""
           return not any(self.missing.values())
 
 
 def validate_requirements(requirements: Requirements)->None:
+     """ValueError, ha az igények nem jók"""
      counts = [requirements.needed(role) for role in Role]
      if any(count < 0 for count in counts):
           raise ValueError("A létszám nem lehet negatív")
@@ -57,17 +60,18 @@ def validate_requirements(requirements: Requirements)->None:
           raise ValueError("A minimum item level nem lehet negatív")
 
 def split_by_item_level(candidates:list[Candidate], min_item_level:int)->tuple[list[Candidate],list[Candidate]]:
+     """jelentkezők válogatása"""
      eligible=[c for c in candidates if c.item_level >= min_item_level]     
      rejected=[c for c in candidates if c.item_level < min_item_level]     
      return eligible,rejected   
 
 def rank_key(candidate:Candidate)->tuple[int,int,datetime,int]:
-    #   Kisebb kulcsú kerül előrébb
+    """kisebb kulcsú kerül előrébb"""
     return (-candidate.benched_count,-candidate.item_level,candidate.signed_up_at,candidate.character_id) 
     
 
 def build_roster(requirements: Requirements, candidates:list[Candidate]) -> RosterResult:
-    #  minimum item level alattiak kiesnek, az kap előnyt, aki többször volt padon, utána magasabb item level, korábbi jelentkezés és kisebb azonosító dönti el
+    """minimum item level alattiak kiesnek, az kap előnyt, aki többször volt padon, utána magasabb item level, korábbi jelentkezés és kisebb azonosító dönti el"""
     validate_requirements(requirements)
     eligible,rejected=split_by_item_level(candidates,requirements.min_item_level)
 

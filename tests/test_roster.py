@@ -9,6 +9,7 @@ TANK, HEALER, DPS = Role.TANK, Role.HEALER, Role.DPS
 LOW, FULL = BenchReason.LOW_ITEM_LEVEL, BenchReason.ROLE_FULL
 
 def cand(id:int,role:Role,ilvl:int,benched:int=0,minute:int=0)->Candidate:
+    """a minute: jelentkezés ideje a START után"""
     return Candidate(id,id,role,ilvl,START+timedelta(minutes=minute),benched)
 
 @pytest.mark.parametrize("requirements, candidates, selected, benched, missing", 
