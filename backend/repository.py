@@ -1,8 +1,17 @@
-from sqlalchemy import func, select
+from collections.abc import Sequence
+
+from sqlalchemy import Row, case, func, select
 from sqlalchemy.orm import Session, selectinload
 
-from backend.models import Raid, RaidStatus, RosterEntry, Signup
-from core.roster import BenchReason, Candidate, Requirements, RosterResult
+from backend.models import Player, Raid, RaidStatus, RosterEntry, Signup
+from core.roster import (
+    BenchedCandidate,
+    BenchReason,
+    Candidate,
+    Requirements,
+    Role,
+    RosterResult,
+)
 
 BENCH_WINDOW = 3
 
@@ -68,3 +77,52 @@ def add_roster_entries(session: Session, raid: Raid, result: RosterResult) -> No
         for candidate, reason in decisions
     )
     raid.status = RaidStatus.LOCKED
+
+
+def load_saved_result(session: Session, raid: Raid) -> RosterResult:
+    """Egy lezárt raid elmentett döntéseit olvassa vissza, újraszámolás nélkül."""
+    reasons = {
+        entry.character_id: entry.bench_reason
+        for entry in session.scalars(
+            select(RosterEntry).where(RosterEntry.raid_id == raid.id)
+        )
+    }
+    candidates = load_candidates(session, raid)
+    selected = tuple(c for c in candidates if reasons[c.character_id] is None)
+    benched = tuple(
+        BenchedCandidate(c, reason)
+        for c in candidates
+        if (reason := reasons[c.character_id]) is not None
+    )
+    requirements = to_requirements(raid)
+    missing = {
+        role: requirements.needed(role) - sum(c.role == role for c in selected)
+        for role in Role
+    }
+    return RosterResult(selected, benched, missing)
+
+
+def load_attendance(session: Session) -> Sequence[Row]:
+    """Játékosonként összesíti a lezárt raidek döntéseit."""
+
+    def count_when(condition):
+        return func.count(case((condition, 1)))
+
+    return session.execute(
+        select(
+            Player.id.label("player_id"),
+            Player.name.label("player_name"),
+            count_when(
+                RosterEntry.id.is_not(None) & RosterEntry.bench_reason.is_(None)
+            ).label("selected"),
+            count_when(RosterEntry.bench_reason == BenchReason.ROLE_FULL).label(
+                "benched_role_full"
+            ),
+            count_when(RosterEntry.bench_reason == BenchReason.LOW_ITEM_LEVEL).label(
+                "benched_low_item_level"
+            ),
+        )
+        .outerjoin(RosterEntry, RosterEntry.player_id == Player.id)
+        .group_by(Player.id, Player.name)
+        .order_by(Player.name)
+    ).all()
