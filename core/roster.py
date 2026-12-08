@@ -71,7 +71,7 @@ def split_by_item_level(
     candidates: list[Candidate], min_item_level: int
 ) -> tuple[list[Candidate], list[Candidate]]:
     """jelentkezők válogatása"""
-    eligible = [c for c in candidates if c.item_level > min_item_level]
+    eligible = [c for c in candidates if c.item_level >= min_item_level]
     rejected = [c for c in candidates if c.item_level < min_item_level]
     return eligible, rejected
 
