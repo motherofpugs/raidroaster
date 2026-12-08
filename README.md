@@ -1,5 +1,14 @@
 # RaidRoster
 
+## Felhős elérés
+
+- Felület: https://raidroaster.streamlit.app/
+- Backend: https://raidroaster-api.onrender.com (API-dokumentáció: https://raidroaster-api.onrender.com/docs)
+
+**Üzemeltetési korlátok:** a Render ingyenes backendje 15 perc tétlenség után leáll,
+ezért az első kérés kb. egy percig tarthat. Az ingyenes PostgreSQL-példány a létrehozása
+után 30 nappal lejár, ezért a karbantartó program időben új példányra cseréli.
+
 ## Ellenőrzések
 
 A tesztek futtatása: `python -m pytest`
