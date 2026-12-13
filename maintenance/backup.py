@@ -273,7 +273,7 @@ def load_backup_metadata(path: Path, source_id: str) -> dict:
 
 
 def restore_and_verify(database_url: str, path: Path, source_id: str) -> None:
-    """Visszaállítja a mentést egy üres adatbázisba, majd összeveti az eredeti adatokkal.
+    """Visszaállítja a mentést egy üres adatbázisba, és összeveti az eredetivel.
 
     Ha a céladatbázisban már vannak táblák, a visszaállítás egy korábbi futáskor
     már sikerült, mert csak teljes egészében mehet végbe. Ilyenkor nem állítja

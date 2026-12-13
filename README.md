@@ -241,6 +241,9 @@ kb. 3 percig nem volt adatbázis. A következő ellenőrzés már nem indított 
 
 A tesztek futtatása: `python -m pytest`
 
+Kódstílus (PEP 8, 88 karakteres sorhossz, docstringek): `ruff check .` és
+`ruff format --check .`, a beállítás a `ruff.toml`-ban van.
+
 A tesztcsomag 20 tesztfüggvényből áll, a paraméterezett esetekkel együtt 42 tesztből:
 
 - `tests/test_roster.py`: a szabály normál esete, határesete (item level pontosan a

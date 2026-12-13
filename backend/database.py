@@ -1,4 +1,5 @@
-"""db kapcsolat és session"""
+"""Adatbázis-kapcsolat és session."""
+
 from collections.abc import Iterator
 
 from sqlalchemy import Engine, create_engine, event
@@ -9,7 +10,7 @@ from backend.models import Base
 
 
 def make_engine(database_url: str) -> Engine:
-    """engine-t készít: SQLite-nál bekapcsolja az idegen kulcsok ellenőrzését"""
+    """Engine-t készít, SQLite-nál bekapcsolja az idegen kulcsok ellenőrzését."""
     if not database_url.startswith("sqlite"):
         return create_engine(database_url, pool_pre_ping=True)
 
@@ -27,11 +28,11 @@ SessionLocal = sessionmaker(bind=engine)
 
 
 def init_db() -> None:
-    """létrehozza a hiányzó táblákat"""
+    """Létrehozza a hiányzó táblákat."""
     Base.metadata.create_all(engine)
 
 
 def get_session() -> Iterator[Session]:
-    """kérésenként új sessiont ad, a végén lezárja"""
+    """Kérésenként új sessiont ad, a végén lezárja."""
     with SessionLocal() as session:
         yield session

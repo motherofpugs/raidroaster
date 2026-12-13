@@ -1,5 +1,5 @@
 import logging
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -44,12 +44,12 @@ ALT_CHARACTERS = [
 ]
 # időpont és a távol maradó playerek
 LOCKED_RAIDS = [
-    (datetime(2026, 11, 11, 19, 0, tzinfo=timezone.utc), set()),
-    (datetime(2026, 11, 18, 19, 0, tzinfo=timezone.utc), set()),
-    (datetime(2026, 11, 25, 19, 0, tzinfo=timezone.utc), {"Hugo", "Ivett"}),
+    (datetime(2026, 11, 11, 19, 0, tzinfo=UTC), set()),
+    (datetime(2026, 11, 18, 19, 0, tzinfo=UTC), set()),
+    (datetime(2026, 11, 25, 19, 0, tzinfo=UTC), {"Hugo", "Ivett"}),
 ]
 # két healer hiányzik, így a nyitott raid még nem indítható
-OPEN_RAID = (datetime(2027, 1, 13, 19, 0, tzinfo=timezone.utc), {"Feri", "Gina"})
+OPEN_RAID = (datetime(2027, 1, 13, 19, 0, tzinfo=UTC), {"Feri", "Gina"})
 
 
 def add_guild(session: Session) -> list[Character]:
@@ -71,9 +71,14 @@ def add_raid(
     absent: set[str],
     characters: list[Character],
 ) -> Raid:
-    """Felvesz egy nyitott raidet, amire a távol maradókon kívül mindenki jelentkezik."""
+    """Nyitott raidet vesz fel, a távol maradókon kívül mindenkit jelentkeztet."""
     raid = Raid(
-        name=name, scheduled_at=scheduled_at, tanks=2, healers=3, dps=8, min_item_level=600
+        name=name,
+        scheduled_at=scheduled_at,
+        tanks=2,
+        healers=3,
+        dps=8,
+        min_item_level=600,
     )
     session.add(raid)
     session.flush()
@@ -100,7 +105,9 @@ def seed(session: Session) -> bool:
 
     characters = add_guild(session)
     for number, (scheduled_at, absent) in enumerate(LOCKED_RAIDS, start=1):
-        raid = add_raid(session, f"Guild raid #{number}", scheduled_at, absent, characters)
+        raid = add_raid(
+            session, f"Guild raid #{number}", scheduled_at, absent, characters
+        )
         result = build_roster(to_requirements(raid), load_candidates(session, raid))
         add_roster_entries(session, raid, result)
         session.flush()
@@ -118,7 +125,8 @@ def print_open_raids(session: Session) -> None:
         result = build_roster(to_requirements(raid), load_candidates(session, raid))
         print(f"\n{raid.name} (indítható: {'igen' if result.can_start else 'nem'})")
         for c in result.selected:
-            print(f"  + {names[c.character_id]:<12} {c.item_level}  pad: {c.benched_count}")
+            name = names[c.character_id]
+            print(f"  + {name:<12} {c.item_level}  pad: {c.benched_count}")
         for b in result.benched:
             c = b.candidate
             print(

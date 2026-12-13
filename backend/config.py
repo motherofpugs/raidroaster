@@ -1,4 +1,4 @@
-"""beállítások beolvasása a .env fájlból és a környezeti változókból"""
+"""Beállítások beolvasása a .env fájlból és a környezeti változókból."""
 
 import logging
 import os
@@ -13,13 +13,15 @@ LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")
 
 @dataclass(frozen=True)
 class Settings:
+    """A backend ellenőrzött beállításai."""
+
     database_url: str
     log_level: str
     maintenance_mode: bool
 
 
 def normalize_database_url(url: str) -> str:
-    """a Render-féle postgres címet a psycopg illesztőhöz igazítja"""
+    """A Render-féle postgres címet a psycopg illesztőhöz igazítja."""
     for prefix in ("postgres://", "postgresql://"):
         if url.startswith(prefix):
             return "postgresql+psycopg://" + url.removeprefix(prefix)
@@ -27,7 +29,7 @@ def normalize_database_url(url: str) -> str:
 
 
 def parse_bool(name: str, value: str) -> bool:
-    """a "true"/"false" szöveget alakítja logikai értékké"""
+    """A "true" vagy "false" szöveget logikai értékké alakítja."""
     match value.strip().lower():
         case "true":
             return True
@@ -38,7 +40,7 @@ def parse_bool(name: str, value: str) -> bool:
 
 
 def load_settings() -> Settings:
-    """beolvassa és ellenőrzi a beállításokat"""
+    """Beolvassa és ellenőrzi a beállításokat."""
     load_dotenv(ROOT_DIR / ".env", override=False)
     database_url = os.environ.get("DATABASE_URL", "").strip()
     if not database_url:
@@ -56,7 +58,7 @@ def load_settings() -> Settings:
 
 
 def setup_logging(log_level: str) -> None:
-    """egyszer, az app indításakor kell meghívni"""
+    """Beállítja a naplózást, az app indításakor egyszer kell meghívni."""
     logging.basicConfig(
         level=log_level, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )

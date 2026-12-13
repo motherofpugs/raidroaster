@@ -118,7 +118,8 @@ def show_signup(roster: dict, characters: list[dict]) -> None:
 
     def character_label(character_id: int) -> str:
         c = available[character_id]
-        return f"{c['name']} ({c['player_name']}) – {ROLE_NAMES[c['role']]}, {c['item_level']}"
+        role = ROLE_NAMES[c["role"]]
+        return f"{c['name']} ({c['player_name']}) – {role}, {c['item_level']}"
 
     with st.form("signup"):
         character_id = st.selectbox("Karakter", available, format_func=character_label)

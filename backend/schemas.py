@@ -103,7 +103,10 @@ class SignupOut(OutputModel):
 
 
 class RosterMemberOut(BaseModel):
-    """Egy jelentkező az összeállításban, a bench_reason csak a padon lévőknél van kitöltve."""
+    """Egy jelentkező az összeállításban.
+
+    A bench_reason csak a padon lévőknél van kitöltve.
+    """
 
     character_id: int
     character_name: str

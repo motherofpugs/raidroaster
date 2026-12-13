@@ -1,5 +1,5 @@
-from datetime import datetime, timezone
-from enum import Enum
+from datetime import UTC, datetime
+from enum import StrEnum
 
 from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, UniqueConstraint
 from sqlalchemy import Enum as SqlEnum
@@ -9,40 +9,42 @@ from sqlalchemy.types import TypeDecorator
 from core.roster import BenchReason, Role
 
 
-class RaidStatus(str, Enum):
-    """nyitott raidre lehet jelentkezni, lezártra nem"""
+class RaidStatus(StrEnum):
+    """Nyitott raidre lehet jelentkezni, lezártra nem."""
 
     OPEN = "open"
     LOCKED = "locked"
 
 
 class UtcDateTime(TypeDecorator):
-    """UTC-ben tárol, és időzónás értéket ad vissza SQLite-ból is"""
+    """UTC-ben tárol, és időzónás értéket ad vissza SQLite-ból is."""
 
     impl = DateTime(timezone=True)
     cache_ok = True
 
     def process_bind_param(self, value, dialect):
+        """Mentés előtt UTC-re váltja az időpontot."""
         if value is None:
             return None
         if value.tzinfo is None:
             raise ValueError("Az időpontnak időzónát is tartalmaznia kell")
-        return value.astimezone(timezone.utc)
+        return value.astimezone(UTC)
 
     def process_result_value(self, value, dialect):
+        """Olvasáskor időzónás UTC időpontot ad vissza."""
         if value is None:
             return None
         if value.tzinfo is None:
-            return value.replace(tzinfo=timezone.utc)
-        return value.astimezone(timezone.utc)
+            return value.replace(tzinfo=UTC)
+        return value.astimezone(UTC)
 
 
 class Base(DeclarativeBase):
-    """modellek közös őse"""
+    """A modellek közös őse."""
 
 
 class Player(Base):
-    """guildtag, több karaktere is lehet"""
+    """Guildtag, több karaktere is lehet."""
 
     __tablename__ = "players"
 
@@ -52,10 +54,12 @@ class Player(Base):
 
 
 class Character(Base):
-    """player karaktere"""
+    """Egy játékos karaktere."""
 
     __tablename__ = "characters"
-    __table_args__ = (CheckConstraint("item_level >= 0", name="ck_character_item_level"),)
+    __table_args__ = (
+        CheckConstraint("item_level >= 0", name="ck_character_item_level"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     player_id: Mapped[int] = mapped_column(ForeignKey("players.id"))
@@ -66,6 +70,8 @@ class Character(Base):
 
 
 class Raid(Base):
+    """Egy raid az igényeivel és az állapotával."""
+
     __tablename__ = "raids"
     __table_args__ = (
         CheckConstraint(
@@ -90,10 +96,12 @@ class Raid(Base):
 
 
 class Signup(Base):
-    """jelentkezés egy raidre: egy player raidenként csak egyszer jelentkezhet"""
+    """Jelentkezés egy raidre, játékosonként raidenként csak egy."""
 
     __tablename__ = "signups"
-    __table_args__ = (UniqueConstraint("raid_id", "player_id", name="uq_signup_raid_player"),)
+    __table_args__ = (
+        UniqueConstraint("raid_id", "player_id", name="uq_signup_raid_player"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     raid_id: Mapped[int] = mapped_column(ForeignKey("raids.id"))
@@ -105,10 +113,12 @@ class Signup(Base):
 
 
 class RosterEntry(Base):
-    """raid végleges döntése egy jelentkezőről"""
+    """A lezárt raid végleges döntése egy jelentkezőről."""
 
     __tablename__ = "roster_entries"
-    __table_args__ = (UniqueConstraint("raid_id", "player_id", name="uq_entry_raid_player"),)
+    __table_args__ = (
+        UniqueConstraint("raid_id", "player_id", name="uq_entry_raid_player"),
+    )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     raid_id: Mapped[int] = mapped_column(ForeignKey("raids.id"))

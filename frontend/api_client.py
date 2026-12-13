@@ -20,7 +20,10 @@ def error_message(response: requests.Response) -> str:
     try:
         detail = response.json()["detail"]
     except (ValueError, KeyError, TypeError):
-        return f"A backend most nem elérhető (HTTP {response.status_code}). Próbáld újra később."
+        return (
+            f"A backend most nem elérhető (HTTP {response.status_code}). "
+            "Próbáld újra később."
+        )
     if isinstance(detail, list):
         return "Hibás adat: " + "; ".join(item["msg"] for item in detail)
     return str(detail)

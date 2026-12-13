@@ -1,7 +1,7 @@
 import logging
 from collections.abc import Sequence
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -109,7 +109,7 @@ class RosterService:
             raid_id=raid.id,
             player_id=character.player_id,
             character_id=character.id,
-            signed_up_at=datetime.now(timezone.utc),
+            signed_up_at=datetime.now(UTC),
         )
         self._session.add(signup)
         commit_or_conflict(self._session, "Ez a játékos már jelentkezett erre a raidre")

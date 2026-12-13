@@ -1,0 +1,8 @@
+line-length = 88
+
+[lint]
+# pep 8 (E, W), hibák (F), importok (I), modern python (UP), docstringek (D)
+select = ["E", "W", "F", "I", "UP", "D1"]
+# teszteknél a függvény neve elmondja, mit vizsgál
+per-file-ignores = { "tests/*" = ["D1"] }
+ignore = ["D100", "D104", "D105", "D107"]
