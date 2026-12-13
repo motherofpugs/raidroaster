@@ -1,0 +1,65 @@
+2026-12-09 14:14:24,823 INFO maintenance: Ellenőrzés: dpg-dcc6nb7avr4c7389anmg-a, állapot: available, lejárat: 2027-01-07T20:42:20.54374Z, munkaterület: tea-dcc6md67bikc73e83pl0
+2026-12-09 14:14:24,823 INFO maintenance: Döntés: nincs teendő (az adatbázis elérhető, és nem jár le hamarosan)
+2026-12-13 17:05:23,929 ERROR maintenance: Invalid isoformat string: '2026-12-013T17:07:00+01:00'
+2026-12-13 17:06:17,906 INFO maintenance: Az ütemező elindult, időköz: 0:01:00
+2026-12-13 17:06:19,026 INFO maintenance: Ellenőrzés: dpg-dcc6nb7avr4c7389anmg-a, állapot: available, lejárat: 2027-01-07T20:42:20.54374Z, munkaterület: tea-dcc6md67bikc73e83pl0
+2026-12-13 17:06:19,026 INFO maintenance: Döntés: nincs teendő (az adatbázis elérhető, és nem jár le hamarosan)
+2026-12-13 17:07:18,789 INFO maintenance: Ellenőrzés: dpg-dcc6nb7avr4c7389anmg-a, állapot: available, lejárat: 2027-01-07T20:42:20.54374Z, munkaterület: tea-dcc6md67bikc73e83pl0
+2026-12-13 17:07:18,789 INFO maintenance: Döntés: csere szükséges (elérkezett a tervezett karbantartás ideje)
+2026-12-13 17:07:19,102 INFO maintenance.swap: Csere: 20261213-160718, forrás: dpg-dcc6nb7avr4c7389anmg-a, ok: elérkezett a tervezett karbantartás ideje
+2026-12-13 17:07:19,102 INFO maintenance.swap: [1/11] Azonosítók, jogosultság, kvóta és eszközök ellenőrzése.
+2026-12-13 17:07:21,769 INFO maintenance.swap: [2/11] Karbantartási mód bekapcsolása, a megkezdett írások megvárása.
+2026-12-13 17:07:22,609 INFO maintenance.swap: Telepítés elindítva: dep-dcfc5es0916s73ajc4t0
+2026-12-13 17:07:22,610 INFO maintenance.swap: Várakozás: a telepítés befejezése
+2026-12-13 17:08:17,906 WARNING apscheduler.scheduler: Execution of job "scheduled_check (trigger: interval[0:01:00], next run at: 2026-12-13 16:08:17 UTC)" skipped: maximum number of running instances reached (1)
+2026-12-13 17:09:06,458 INFO maintenance.swap: Várakozás: a backend elutasítja az írásokat
+2026-12-13 17:09:06,650 INFO maintenance.swap: Várakozás a megkezdett írásokra: 60 mp
+2026-12-13 17:09:17,913 WARNING apscheduler.scheduler: Execution of job "scheduled_check (trigger: interval[0:01:00], next run at: 2026-12-13 16:09:17 UTC)" skipped: maximum number of running instances reached (1)
+2026-12-13 17:10:07,263 INFO maintenance.swap: [3/11] Végső mentés.
+2026-12-13 17:10:17,917 WARNING apscheduler.scheduler: Execution of job "scheduled_check (trigger: interval[0:01:00], next run at: 2026-12-13 16:10:17 UTC)" skipped: maximum number of running instances reached (1)
+2026-12-13 17:10:19,085 INFO maintenance.swap: Mentés kész: 20261213T161007Z_dpg-dcc6nb7avr4c7389anmg-a.dump, sorok: {'players': 20, 'raids': 4, 'characters': 25, 'roster_entries': 58, 'signups': 77}
+2026-12-13 17:10:19,087 INFO maintenance.swap: [4/11] Próba-visszaállítás egy ideiglenes helyi adatbázisba.
+2026-12-13 17:10:24,299 INFO maintenance.swap: A próba-visszaállítás tartalma, sémája és raidjei megegyeznek a forrással.
+2026-12-13 17:10:24,304 INFO maintenance.swap: [5/11] A régi példány törlése.
+2026-12-13 17:10:29,578 WARNING maintenance.swap: A régi példány törlése: dpg-dcc6nb7avr4c7389anmg-a
+2026-12-13 17:10:30,497 INFO maintenance.swap: Várakozás: a törlés befejezése
+2026-12-13 17:10:30,901 INFO maintenance.swap: [6/11] Az új példány létrehozása.
+2026-12-13 17:10:31,097 INFO maintenance.swap: Új példány: raidroster-20261213-160718, csomag: free, régió: frankfurt, PostgreSQL 18
+2026-12-13 17:10:33,157 INFO maintenance.swap: Az új példány azonosítója: dpg-dcfc6ubl550s738lptpg-a
+2026-12-13 17:10:33,160 INFO maintenance.swap: Várakozás: az új példány elérhető
+2026-12-13 17:11:17,904 WARNING apscheduler.scheduler: Execution of job "scheduled_check (trigger: interval[0:01:00], next run at: 2026-12-13 16:11:17 UTC)" skipped: maximum number of running instances reached (1)
+2026-12-13 17:11:50,215 INFO maintenance.swap: [7/11] Visszaállítás és ellenőrzés az új példányon.
+2026-12-13 17:11:58,220 INFO maintenance.swap: Az új példány tartalma, sémája és raidjei megegyeznek a forrással.
+2026-12-13 17:11:58,223 INFO maintenance.swap: [8/11] A backend átállítása az új példányra, karbantartási módban.
+2026-12-13 17:11:59,568 INFO maintenance.swap: Telepítés elindítva: dep-dcfc7k3l550s738lsh90
+2026-12-13 17:11:59,568 INFO maintenance.swap: Várakozás: a telepítés befejezése
+2026-12-13 17:12:17,906 WARNING apscheduler.scheduler: Execution of job "scheduled_check (trigger: interval[0:01:00], next run at: 2026-12-13 16:12:17 UTC)" skipped: maximum number of running instances reached (1)
+2026-12-13 17:13:17,904 WARNING apscheduler.scheduler: Execution of job "scheduled_check (trigger: interval[0:01:00], next run at: 2026-12-13 16:13:17 UTC)" skipped: maximum number of running instances reached (1)
+2026-12-13 17:13:33,295 INFO maintenance.swap: Várakozás: a backend elutasítja az írásokat
+2026-12-13 17:13:34,117 INFO maintenance.swap: Az API ugyanazt a tartalmat adja, mint a csere előtt.
+2026-12-13 17:13:34,120 INFO maintenance.swap: [9/11] Próbaírás az új adatbázisba, amit a backendnek is látnia kell.
+2026-12-13 17:13:38,092 INFO maintenance.swap: A próbaírás sikerült, a backend az új adatbázist olvassa.
+2026-12-13 17:13:38,094 INFO maintenance.swap: [10/11] Az új aktív példány és a teljesített kérés rögzítése.
+2026-12-13 17:13:38,094 INFO maintenance.swap: Az új aktív példány: dpg-dcfc6ubl550s738lptpg-a
+2026-12-13 17:13:38,096 INFO maintenance.swap: [11/11] Karbantartási mód kikapcsolása.
+2026-12-13 17:13:39,003 INFO maintenance.swap: Telepítés elindítva: dep-dcfc8d40916s73ajm5f0
+2026-12-13 17:13:39,003 INFO maintenance.swap: Várakozás: a telepítés befejezése
+2026-12-13 17:14:17,917 WARNING apscheduler.scheduler: Execution of job "scheduled_check (trigger: interval[0:01:00], next run at: 2026-12-13 16:14:17 UTC)" skipped: maximum number of running instances reached (1)
+2026-12-13 17:15:02,137 INFO maintenance.swap: Várakozás: a backend fogadja az írásokat
+2026-12-13 17:15:02,313 INFO maintenance.swap: A csere sikeresen befejeződött: 20261213-160718
+2026-12-13 17:15:18,824 INFO maintenance: Ellenőrzés: dpg-dcfc6ubl550s738lptpg-a, állapot: available, lejárat: 2027-01-12T16:10:33.110919Z, munkaterület: tea-dcc6md67bikc73e83pl0
+2026-12-13 17:15:18,824 INFO maintenance: Döntés: nincs teendő (az adatbázis elérhető, és nem jár le hamarosan)
+2026-12-13 17:16:18,681 INFO maintenance: Ellenőrzés: dpg-dcfc6ubl550s738lptpg-a, állapot: available, lejárat: 2027-01-12T16:10:33.110919Z, munkaterület: tea-dcc6md67bikc73e83pl0
+2026-12-13 17:16:18,681 INFO maintenance: Döntés: nincs teendő (az adatbázis elérhető, és nem jár le hamarosan)
+2026-12-13 17:17:18,738 INFO maintenance: Ellenőrzés: dpg-dcfc6ubl550s738lptpg-a, állapot: available, lejárat: 2027-01-12T16:10:33.110919Z, munkaterület: tea-dcc6md67bikc73e83pl0
+2026-12-13 17:17:18,739 INFO maintenance: Döntés: nincs teendő (az adatbázis elérhető, és nem jár le hamarosan)
+2026-12-13 17:18:18,711 INFO maintenance: Ellenőrzés: dpg-dcfc6ubl550s738lptpg-a, állapot: available, lejárat: 2027-01-12T16:10:33.110919Z, munkaterület: tea-dcc6md67bikc73e83pl0
+2026-12-13 17:18:18,711 INFO maintenance: Döntés: nincs teendő (az adatbázis elérhető, és nem jár le hamarosan)
+2026-12-13 17:19:18,686 INFO maintenance: Ellenőrzés: dpg-dcfc6ubl550s738lptpg-a, állapot: available, lejárat: 2027-01-12T16:10:33.110919Z, munkaterület: tea-dcc6md67bikc73e83pl0
+2026-12-13 17:19:18,686 INFO maintenance: Döntés: nincs teendő (az adatbázis elérhető, és nem jár le hamarosan)
+2026-12-13 17:20:18,867 INFO maintenance: Ellenőrzés: dpg-dcfc6ubl550s738lptpg-a, állapot: available, lejárat: 2027-01-12T16:10:33.110919Z, munkaterület: tea-dcc6md67bikc73e83pl0
+2026-12-13 17:20:18,867 INFO maintenance: Döntés: nincs teendő (az adatbázis elérhető, és nem jár le hamarosan)
+2026-12-13 17:21:18,697 INFO maintenance: Ellenőrzés: dpg-dcfc6ubl550s738lptpg-a, állapot: available, lejárat: 2027-01-12T16:10:33.110919Z, munkaterület: tea-dcc6md67bikc73e83pl0
+2026-12-13 17:21:18,698 INFO maintenance: Döntés: nincs teendő (az adatbázis elérhető, és nem jár le hamarosan)
+2026-12-13 17:22:18,704 INFO maintenance: Ellenőrzés: dpg-dcfc6ubl550s738lptpg-a, állapot: available, lejárat: 2027-01-12T16:10:33.110919Z, munkaterület: tea-dcc6md67bikc73e83pl0
+2026-12-13 17:22:18,704 INFO maintenance: Döntés: nincs teendő (az adatbázis elérhető, és nem jár le hamarosan)
